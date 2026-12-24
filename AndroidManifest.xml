@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.apple.six" android:versionCode="1" android:versionName="1.0">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:label="Mafteiach" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        <activity android:name="com.dovi.mafteiach.MainActivity" android:theme="@style/Splash" android:exported="true" android:configChanges="orientation|screenSize|keyboard|keyboardHidden" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name="com.dovi.mafteiach.PdfActivity" android:configChanges="orientation|screenSize|keyboard|keyboardHidden"/>
+    </application>
+</manifest>

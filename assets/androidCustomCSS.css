@@ -1,0 +1,99 @@
+html.kf-site { zoom: 0.85 !important; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* panel stays hidden until the site opens it */
+#bottom-sheet:not(.tw-bottom-0) { display: none !important; }
+#bottom-sheet { z-index: 1000 !important; height: 80vh !important; box-shadow: 0 -4px 16px rgba(0,0,0,.25) !important; }
+
+/* one-column layout */
+main.yomanim-page, main.michtavim-klolim-page, main.sichos-maamorim-page,
+main.likkutei-sichos-page, main.likkutei-sichos-moadim-page, main.likkutei-sichos-parshiyos-page {
+  grid-template-columns: 100% !important;
+}
+main > :not(.side-nav) { grid-column: 1 !important; min-width: 0 !important; padding-bottom: 50px !important; }
+
+/* years: one swipeable row of chips pinned to the bottom */
+.side-nav {
+  position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
+  width: auto !important; height: 44px !important; min-height: 0 !important; max-height: 44px !important;
+  display: flex !important; flex-flow: row nowrap !important; align-items: center !important; gap: 6px !important;
+  overflow-x: auto !important; overflow-y: hidden !important; padding: 0 6px !important; margin: 0 !important;
+  background: #f4f6f9 !important; border-top: 1px solid #d5dbe3 !important; z-index: 500 !important;
+}
+.side-nav::-webkit-scrollbar { display: none; }
+.side-nav { direction: rtl !important; }
+.side-nav > a {
+  flex: 0 0 auto !important; width: auto !important; height: 32px !important; min-height: 0 !important;
+  line-height: 30px !important; padding: 0 12px !important; margin: 0 !important; white-space: nowrap !important;
+  border-radius: 16px !important; background: #fff !important; color: #12324f !important;
+  border: 1px solid #c3ccd8 !important; box-shadow: none !important; font-size: 15px !important;
+}
+.side-nav > a::before, .side-nav > a::after { display: none !important; }
+.side-nav > a.active { background: #dbe7f5 !important; border: 2px solid #12324f !important; line-height: 28px !important; font-weight: 700 !important; }
+
+/* tabs */
+.tab-button { padding-top: 8px !important; padding-bottom: 8px !important; }
+.tab-button.active { color: #12324f !important; font-weight: 700 !important; }
+
+/* focus highlight */
+.kf-focus { outline: 3px solid #f2a900 !important; outline-offset: -3px !important; scroll-margin: 70px 8px 60px 8px; }
+main .kf-focus, #bottom-sheet .kf-focus { background-color: #fff3cf !important; color: #0b2238 !important; }
+.side-nav > a.kf-focus { outline: none !important; background: #ffd566 !important; color: #0b2238 !important; border: 2px solid #b87f00 !important; line-height: 28px !important; box-shadow: 0 0 0 2px #f2a900 !important; }
+
+/* blocked embeds */
+iframe[src*="youtube.com"], iframe[src*="youtube-nocookie.com"], iframe[src*="youtu.be"],
+iframe[src*="ashreinu"], iframe[src*="jem.tv"], iframe[src*="jemedia"], iframe[src*="/jem"],
+iframe[src*="sie.org"], iframe[src*="chabad.org"],
+iframe[data-src*="youtube"], iframe[data-src*="ashreinu"], iframe[data-src*="jem"],
+iframe[data-src*="sie.org"], iframe[data-src*="chabad.org"],
+embed[src*="youtube"], object[data*="youtube"], lite-youtube, .youtube-player, .ytp-embed { display: none !important; }
+
+/* instructions + zoom badge */
+#kf-help { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99999; background: #12324f; color: #fff; display: flex; flex-direction: column; padding: 8px 10px; font: 14px sans-serif; text-align: left; }
+#kf-help h2 { margin: 0 0 6px; font-size: 17px; text-align: center; color: #ffd566; }
+#kf-help .kf-list { flex: 1; overflow-y: auto; }
+#kf-help p { display: flex; margin: 0; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+#kf-help p b { flex: 0 0 38%; color: #ffd566; }
+#kf-help button { margin-top: 6px; padding: 7px; border: 0; border-radius: 18px; background: #ffd566; color: #0b2238; font: bold 15px sans-serif; }
+#kf-toast { position: fixed; top: 45%; left: 50%; transform: translateX(-50%); z-index: 99998; background: rgba(11,34,56,.85); color: #fff; padding: 6px 14px; border-radius: 16px; font: bold 16px sans-serif; display: none; }
+
+/* search page */
+main.search-page { background: #f4f6f9 !important; padding: 0 8px 12px !important; }
+main.search-page h2 { font-size: 18px !important; margin: 8px 0 !important; color: #12324f !important; text-align: center !important; }
+main.search-page .search-form { background: transparent !important; padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; display: block !important; }
+main.search-page .form-line { display: block !important; margin: 0 !important; padding: 0 !important; }
+main.search-page .form-item { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 0 6px !important; width: 100% !important; }
+main.search-page label { flex: 0 0 52px !important; color: #12324f !important; font-size: 16px !important; font-weight: 700 !important; margin: 0 !important; }
+main.search-page select { display: none !important; }
+main.search-page .kf-pick { flex: 1 !important; height: 36px !important; margin: 0 !important; background: #fff !important; color: #12324f !important; border: 1px solid #c3ccd8 !important; border-radius: 10px !important; font-size: 17px !important; }
+main.search-page .form-line + .form-line .form-item { flex-direction: column !important; gap: 8px !important; margin-top: 4px !important; }
+main.search-page #query { width: 100% !important; box-sizing: border-box !important; height: 38px !important; margin: 0 !important; padding: 0 10px !important; background: #fff !important; color: #12324f !important; border: 1px solid #c3ccd8 !important; border-radius: 10px !important; font-size: 16px !important; }
+main.search-page input[type=submit] { width: 100% !important; height: 40px !important; margin: 0 !important; background: #12324f !important; color: #fff !important; border: 0 !important; border-radius: 20px !important; font-size: 17px !important; font-weight: 700 !important; }
+main.search-page .kf-pick.kf-focus, main.search-page #query.kf-focus, main.search-page input[type=submit].kf-focus { outline: none !important; box-shadow: 0 0 0 3px #f2a900 !important; }
+main.search-page input[type=submit].kf-focus { background: #ffd566 !important; color: #0b2238 !important; }
+
+/* pop-up grid for day / month / year */
+#kf-pick { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 99990; background: #f4f6f9; display: flex; flex-direction: column; }
+#kf-pick h3 { margin: 0; padding: 8px; background: #12324f; color: #fff; text-align: center; font-size: 17px; }
+#kf-pick .kf-grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 38px; gap: 6px; padding: 8px; align-content: start; }
+#kf-pick .kf-day { grid-template-columns: repeat(5, 1fr); }
+#kf-pick .kf-month { grid-template-columns: repeat(2, 1fr); }
+#kf-pick button { margin: 0; padding: 0; border: 1px solid #c3ccd8; border-radius: 10px; background: #fff; color: #12324f; font-size: 16px; scroll-margin: 8px; }
+#kf-pick .kf-all { grid-column: 1 / -1; }
+#kf-pick .kf-on { background: #dbe7f5; border: 2px solid #12324f; font-weight: 700; }
+#kf-pick button.kf-focus { outline: none !important; background: #ffd566 !important; border: 2px solid #b87f00; box-shadow: 0 0 0 2px #f2a900; }
+
+/* force readable text: the site's own colours win otherwise */
+html.kf-site body main.search-page form.search-form .form-item label { color: #12324f !important; -webkit-text-fill-color: #12324f !important; opacity: 1 !important; text-shadow: none !important; }
+html.kf-site body main.search-page form.search-form .form-item .kf-pick,
+html.kf-site body main.search-page form.search-form .form-item #query { color: #12324f !important; -webkit-text-fill-color: #12324f !important; opacity: 1 !important; text-shadow: none !important; font-family: sans-serif !important; }
+html.kf-site body main.search-page form.search-form .form-item input[type=submit] { color: #fff !important; -webkit-text-fill-color: #fff !important; opacity: 1 !important; text-shadow: none !important; font-family: sans-serif !important; }
+html.kf-site body main.search-page form.search-form .form-item input[type=submit].kf-focus { color: #0b2238 !important; -webkit-text-fill-color: #0b2238 !important; }
+
+/* instant steps while a key is held */
+html.kf-site, html.kf-site * { scroll-behavior: auto !important; }
+
+/* spacing without flex gap */
+.side-nav > a { margin: 0 3px !important; }
+html.kf-site body main.search-page form.search-form .form-item label { margin-left: 8px !important; }
+main.search-page .form-line + .form-line .form-item > * { margin-bottom: 8px !important; }

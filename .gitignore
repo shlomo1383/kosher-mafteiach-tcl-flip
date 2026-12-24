@@ -1,0 +1,9 @@
+build/
+signed-out/
+*.apk
+*.idsig
+*.keystore
+*.jks
+*.backup.*
+*.png
+!res/**/*.png
