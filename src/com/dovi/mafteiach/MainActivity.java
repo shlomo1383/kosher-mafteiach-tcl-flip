@@ -51,9 +51,9 @@ public class MainActivity extends Activity {
         android.widget.ImageView i = new android.widget.ImageView(this);
         i.setImageResource(img);
         int size = (int) (240 * getResources().getDisplayMetrics().density);
-        f.addView(i, new android.widget.FrameLayout.LayoutParams(size, size, android.view.Gravity.CENTER));
+        android.util.DisplayMetrics real = new android.util.DisplayMetrics(); getWindowManager().getDefaultDisplay().getRealMetrics(real); android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(size, size, android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL); lp.topMargin = (real.heightPixels - size) / 2; f.addView(i, lp);
         splash = f;
-        addContentView(f, new android.view.ViewGroup.LayoutParams(-1, -1));
+        ((android.view.ViewGroup) getWindow().getDecorView()).addView(f, new android.widget.FrameLayout.LayoutParams(-1, -1));
         f.postDelayed(new Runnable() { public void run() { hideSplash(); } }, 10000);
     }
 
@@ -110,14 +110,7 @@ public class MainActivity extends Activity {
             }
         });
         if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
-        SharedPreferences p = getPreferences(MODE_PRIVATE);
-        if (!p.getBoolean("helped", false)) {
-            new AlertDialog.Builder(this).setTitle("Keys")
-                .setMessage("Right soft key: menu\nLeft soft key: search\n* zoom in\n# zoom out\nBack: close menu / go back\n\nIn a PDF: arrows scroll and turn pages.")
-                .setPositiveButton("OK", null).show();
-            p.edit().putBoolean("helped", true).apply();
         }
-    }
 
     static boolean blocked(String host) {
         for (String d : BLOCKED) if (hostIs(host, d)) return true;
